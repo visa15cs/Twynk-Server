@@ -29,7 +29,8 @@ export class PostsController {
     @UseGuards(AuthGuard('jwt'))
     @Post('like/:id')
     async likePost(@Req() req, @Param('id') id: string): Promise<PostDocument> {
-        return this.postsService.likePost(id);
+        const likerId = req.user.id.toString();
+        return this.postsService.likePost(id, likerId);
     }
 
     @UseGuards(AuthGuard('jwt'))

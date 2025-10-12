@@ -68,7 +68,7 @@ export class AuthService {
     await SessionModel.create({
       sid,
       userId,
-      expiresAt: new Date(Date.now() + 60 * 60 * 100000), // 1 hour
+      expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000),
     });
     return token;
   }
@@ -76,7 +76,7 @@ export class AuthService {
     let decoded: JwtPayload & { sid: string };
     try {
       decoded = jwt.verify(token, process.env.JWT_SECRET) as JwtPayload & { sid: string };
-       
+
     } catch (err) {
       throw new UnauthorizedException('Invalid or expired token');
     }

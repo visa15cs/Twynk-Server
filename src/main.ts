@@ -3,6 +3,9 @@ import { AppModule } from './app.module';
 import { AllExceptionsFilter } from './shared/exception-filters';
 import { TokenExpiryInterceptor } from './shared/interceptor';
 import mongoose from 'mongoose';
+import { join } from 'path';
+import * as express from 'express';
+
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -15,6 +18,9 @@ async function bootstrap() {
     origin: 'http://localhost:4200', // Angular dev server
     credentials: true, // agar cookies ya auth headers bhejne hain
   });
+  app.use('/static/avatars', express.static(join(process.cwd(), 'uploads/avatars')));
+  app.use('/static/backgrounds', express.static(join(process.cwd(), 'uploads/backgrounds')));
+
   await app.listen(process.env.PORT ?? 3000);
 }
 bootstrap();

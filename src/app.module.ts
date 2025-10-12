@@ -7,6 +7,7 @@ import { ConfigModule } from '@nestjs/config';
 import { PostsModule } from './posts/posts.module';
 import { ProfileModule } from './profile/profile.module';
 import { UserPostsModule } from './user-posts/user-posts.module';
+import { NotificationModule } from './notification/notification.module';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { UserPostsModule } from './user-posts/user-posts.module';
     PostsModule,
     ProfileModule,
     UserPostsModule,
+    NotificationModule,
   ],
   controllers: [AppController],
   providers: [AppService],
